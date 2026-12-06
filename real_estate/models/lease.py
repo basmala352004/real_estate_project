@@ -41,3 +41,12 @@ class Lease(models.Model):
     def mark_active(self):
         for record in self:
             record.write({'state':'active'})
+
+    def mark_draft(self):
+        for record in self:
+            record.write({'state':'draft'})
+
+    def get_tenant_name(self):
+        for record in self:
+            tenant_name = record.tenant_id.name
+            record.write({'notes': 'Tenant name is ' + tenant_name})

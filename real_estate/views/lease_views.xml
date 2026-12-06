@@ -24,8 +24,10 @@
             <form string="Lease">
                 <header>
                     <field name="state" widget="statusbar"/>
-                    <button name="mark_at_risk" string="Mark as risk" visible="" type="object" class="oe_highlight"/>
-                    <button name="mark_active" string="Mark active" type="object" class="oe_highlight"/>
+                    <button name="mark_draft" string="Mark as Draft"  invisible="state == 'draft'" type="object" class="oe_highlight"/>
+                    <button name="mark_active" string="Mark as Active" invisible='state == "active"' type="object" class="oe_highlight"/>
+                    <button name="mark_at_risk" string="Mark as at Risk" invisible='state == "at_risk"'  type="object" class="oe_highlight"/>
+                    <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
