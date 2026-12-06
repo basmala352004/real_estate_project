@@ -10,7 +10,13 @@
             </xpath>  
             <xpath expr="//field[@name='user_id']" position="attributes">
                 <attribute name="string">sales woman</attribute>
-            </xpath>          
+            </xpath> 
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>   
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="required">True</attribute>
+            </xpath>        
         </field>
     </record>
 

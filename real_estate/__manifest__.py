@@ -28,6 +28,7 @@ Long description of module's purpose
         'views/property_views.xml',
         'views/tenant_view.xml',
         'views/lease_views.xml',
+        'views/contact_view.xml',
         'views/menu.xml',
         'views/crm_lead_views.xml',
     ],

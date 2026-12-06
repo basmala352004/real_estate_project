@@ -1,4 +1,6 @@
 from odoo import models, fields, api
+from odoo.addons.crm.populate.crm_lead import CrmLead
+
 
 class Property(models.Model):
     _name = 'real_estate.property'
@@ -6,14 +8,36 @@ class Property(models.Model):
 
     name = fields.Char(string='Property Name', required=True, index=True)
     description = fields.Text(string='Description')
-    price = fields.Float(string='Monthly Rent', required=True)    
+    price = fields.Float(string='Monthly Rent', required=True)
     bedrooms = fields.Integer(string='Bedrooms', required=True)
-    available = fields.Boolean(string='Available', default=True, index=True) 
+    available = fields.Boolean(string='Available', default=True, index=True)
     square_feet = fields.Float(string="Square Feet")
-    agent_id = fields.Many2one("res.users",string="Agent")
+    agent_id = fields.Many2one("res.users", string="Agent")
     property_type = fields.Selection({
-        ('apartment','Apartment'),
-        ('house','House'),
-        ('villa','Villa'),
-        ('commerical','Commerical'),
-    },string="Property Type",default="villa")
+        ('apartment', 'Apartment'),
+        ('house', 'House'),
+        ('villa', 'Villa'),
+        ('commerical', 'Commerical'),
+    }, string="Property Type", default="villa")
+
+    def mark_as_available(self):
+        """Mark property as available"""
+        for record in self:
+            record.write(
+                {'available': True, 'description': record.name + ' is now available for rent.'})
+
+    def mark_as_occupied(self):
+        """Mark property as occupied"""
+        for record in self:
+            record.write(
+                {'available': False, 'description': record.name + ' is now occupied.'})
+
+    def get_available_properties(self):
+        available_properties = self.search([('available', '=', True)])
+        properties = []
+        for property in available_properties:
+            properties.append(property.name)
+        for record in self:
+            for property in properties:
+                record.write({'description': property})
+                # record.write({'description': available_properties.mapped('name')})

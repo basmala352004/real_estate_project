@@ -25,3 +25,19 @@ class Lease(models.Model):
     deposit_paid = fields.Float(string='Deposit Paid')
     notes = fields.Char(string='notes')
     active = fields.Boolean(string='Active', default=True, index=True) 
+
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('active', 'Active'),
+        ('at_risk', 'At Risk'),
+        ('expired', 'Expired'),
+        ('cancelled', 'Cancelled'),
+    ], string='Status', default='draft', required=True)
+
+    def mark_at_risk(self):
+        for record in self:
+            record.write({'state':'at_risk'})
+
+    def mark_active(self):
+        for record in self:
+            record.write({'state':'active'})
