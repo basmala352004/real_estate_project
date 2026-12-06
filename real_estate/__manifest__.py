@@ -27,7 +27,9 @@ Long description of module's purpose
         'views/templates.xml',
         'views/property_views.xml',
         'views/tenant_view.xml',
+        'views/lease_views.xml',
         'views/menu.xml',
+        'views/crm_lead_views.xml',
     ],
     # only loaded in demonstration mode
     'demo': [

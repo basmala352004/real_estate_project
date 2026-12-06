@@ -18,4 +18,11 @@
               parent="menu_real_estate_root"
               action="action_tenant"
               sequence="20"/>
+    
+    <!-- Lease Menu -->
+    <menuitem id="menu_lease"
+              name="Lease"
+              parent="menu_real_estate_root"
+              action="action_lease"
+              sequence="30"/>
 </odoo>
