@@ -5,7 +5,7 @@
         <field name="name">real_estate.property.tree</field>
         <field name="model">real_estate.property</field>
         <field name="arch" type="xml">
-            <tree string="Properties">
+            <tree string="Properties" decoration-info="property_type == 'apartment'" decoration-success="property_type == 'villa'">
                 <field name="name"/>
                 <field name="description"/>
                 <field name="price"/>
@@ -45,6 +45,7 @@
                     <group>
                         <group>
                             <field name="bedrooms"/>
+                            <field name="property_type"/>
                         </group>
                     </group>
                     <notebook>

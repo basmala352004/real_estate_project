@@ -26,6 +26,7 @@
         <field name="inherit_id" ref="base.view_res_partner_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='type_company']" position="after">
+                <separator/>
                 <filter string="Tenant" name="tenant" domain="[('is_tenant', '=', True)]"/>
             </xpath>
         </field>

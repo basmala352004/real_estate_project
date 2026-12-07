@@ -46,7 +46,7 @@
                     </group>
                     <group>
                         <group>
-                            <field name="start_date"/>
+                            <field name="start_date" readonly="1"/>
                             <field name="end_date"/>
                         </group>
                         <group>
@@ -60,6 +60,11 @@
                         </page>
                     </notebook>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>

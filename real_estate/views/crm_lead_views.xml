@@ -7,6 +7,7 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='user_id']" position="before">
                 <field name="property_type"/>
+                <field name="is_tenant_created"/>
             </xpath>  
             <xpath expr="//field[@name='user_id']" position="attributes">
                 <attribute name="string">sales woman</attribute>
@@ -16,7 +17,10 @@
             </xpath>   
             <xpath expr="//field[@name='partner_id']" position="attributes">
                 <attribute name="required">True</attribute>
-            </xpath>        
+            </xpath>  
+            <xpath expr="//header" position="inside">
+                <button name="create_tenant" string="Create Tenant" type="object" invisible="is_tenant_created"/>
+            </xpath>       
         </field>
     </record>
 

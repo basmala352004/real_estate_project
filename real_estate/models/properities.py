@@ -41,3 +41,10 @@ class Property(models.Model):
             for property in properties:
                 record.write({'description': property})
                 # record.write({'description': available_properties.mapped('name')})
+
+    def copy(self, default=None):
+        default = dict(default or {})
+        default.update({
+            'price': False,
+        })
+        return super().copy(default)
