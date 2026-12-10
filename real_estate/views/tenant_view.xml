@@ -14,7 +14,8 @@
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
                 <field name="notes"/>
-                <field name="active"/>         
+                <field name="active"/>  
+                <field name="age"/>             
             </tree>
         </field>
     </record>
@@ -48,10 +49,14 @@
                             <field name="city"/>
                         </group>
                         <group>
+                            <field name="property_type"/>
+                        </group>
+                        <group>
                             <field name="date_joined"/>
                         </group>
                         <group>
                             <field name="date_of_birth"/>
+                            <field name="age" readonly="1"/>
                         </group>
                     </group>
                     <notebook>
@@ -60,6 +65,11 @@
                         </page>
                     </notebook>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>

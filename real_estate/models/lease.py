@@ -39,6 +39,8 @@ class Lease(models.Model):
         ('expired', 'Expired'),
         ('cancelled', 'Cancelled'),
     ], string='Status', default='draft', required=True)
+    
+    created_by = fields.Many2one("res.users", string="Created_by")
 
     def mark_at_risk(self):
         for record in self:
@@ -69,6 +71,11 @@ class Lease(models.Model):
         property = self.env['real_estate.property'].browse(vals.get('property_id'))
         tenant = self.env['real_estate.tenant'].browse(vals.get('tenant_id'))
         vals['monthly_rent'] = property.price
-        vals['deposit_paid'] = 0.1 * vals.get('monthly_rent')
-        vals['notes'] = 'Tenant name is ' + tenant.name + ' and property name is ' + property.name
+
+        if self.env.user.has_group('real_estate.group_tenant'):
+            vals['deposit_paid'] = 0.1 * vals.get('monthly_rent')
+            vals['notes'] = 'This user is a User'
+        elif self.env.user.has_group('real_estate.group_tenant_manager'):
+            vals['deposit_paid'] = 0.2 * vals.get('monthly_rent')
+            vals['notes'] = 'This user is a Manager'
         return super(Lease, self).create(vals)

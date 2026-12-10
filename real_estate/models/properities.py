@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.addons.crm.populate.crm_lead import CrmLead
+from odoo.exceptions import AccessError, AccessError
 
 
 class Property(models.Model):
@@ -13,12 +14,12 @@ class Property(models.Model):
     available = fields.Boolean(string='Available', default=True, index=True)
     square_feet = fields.Float(string="Square Feet")
     agent_id = fields.Many2one("res.users", string="Agent")
-    property_type = fields.Selection({
+    property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
         ('villa', 'Villa'),
         ('commerical', 'Commerical'),
-    }, string="Property Type", default="villa")
+    ], string="Property Type", default="villa")
 
     def mark_as_available(self):
         """Mark property as available"""
@@ -48,3 +49,10 @@ class Property(models.Model):
             'price': False,
         })
         return super().copy(default)
+
+    def mark_as_available(self):
+        """Mark property as available"""
+        if not self.env.user.has_group('real_estate.group_property_manager'):
+            raise AccessError("Only Property Managers can mark properties as available.")
+        for record in self:
+            record.write({'available': True})

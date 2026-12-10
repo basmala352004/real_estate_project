@@ -39,13 +39,16 @@
                             <field name="available" readonly="1"/>
                         </group>
                         <group>
-                            <field name="price"/>
+                            <field name="price" groups="real_estate.group_property_manager"/>
                         </group>
                     </group>
                     <group>
                         <group>
                             <field name="bedrooms"/>
                             <field name="property_type"/>
+                        </group>
+                        <group>
+                            <field name="agent_id"/>
                         </group>
                     </group>
                     <notebook>
