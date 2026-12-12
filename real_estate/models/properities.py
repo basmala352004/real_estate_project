@@ -20,6 +20,17 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commerical', 'Commerical'),
     ], string="Property Type", default="villa")
+    lease_ids = fields.One2many("real_estate.lease", "property_id", string="Leases")
+    monthly_revenue = fields.Integer(string="Monthly Revenue", compute="_compute_monthly_revenue")
+
+    @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
+    def _compute_monthly_revenue(self):
+        for record in self:
+            # This filters and sums - reads related records
+            active_leases = record.lease_ids.filtered(
+                lambda l: l.state != 'expired' and l.state != 'cancelled'
+            )
+            record.monthly_revenue = sum(active_leases.mapped('monthly_rent'))
 
     def mark_as_available(self):
         """Mark property as available"""

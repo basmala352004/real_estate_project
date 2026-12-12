@@ -14,6 +14,7 @@
                 <field name="available"/>
                 <field name="square_feet"/>                
                 <field name="agent_id"/>                
+                <field name="monthly_revenue"/>
             </tree>
         </field>
     </record>
@@ -49,6 +50,7 @@
                         </group>
                         <group>
                             <field name="agent_id"/>
+                            <field name="monthly_revenue"/>
                         </group>
                     </group>
                     <notebook>

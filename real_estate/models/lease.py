@@ -41,6 +41,8 @@ class Lease(models.Model):
     ], string='Status', default='draft', required=True)
     
     created_by = fields.Many2one("res.users", string="Created_by")
+    duration_months = fields.Integer(string='Duration (Months)', compute='_compute_duration', store=True)
+    is_active = fields.Boolean(string='Currently Active', compute='_compute_is_active')
 
     def mark_at_risk(self):
         for record in self:
@@ -79,3 +81,29 @@ class Lease(models.Model):
             vals['deposit_paid'] = 0.2 * vals.get('monthly_rent')
             vals['notes'] = 'This user is a Manager'
         return super(Lease, self).create(vals)
+
+    @api.depends('start_date', 'end_date')
+    def _compute_duration(self):
+        """Calculate lease duration in months"""
+        for record in self:
+            if record.start_date and record.end_date:
+                duration = record.end_date - record.start_date
+                record.duration_months = int(duration.days / 30)
+            else:
+                record.duration_months = 0
+
+    @api.depends('start_date', 'end_date', 'state')
+    def _compute_is_active(self):
+        """Check if lease is currently active"""
+        today = fields.Date.today()
+        for record in self:
+            if record.state == 'active' and record.start_date and record.end_date:
+                record.is_active = record.start_date <= today <= record.end_date
+            else:
+                record.is_active = False
+
+    @api.onchange('monthly_rent')
+    def _onchange_monthly_rent(self):
+        """Set deposit as one month rent."""
+        if self.monthly_rent and not self.deposit_paid:
+            self.deposit_paid = self.monthly_rent

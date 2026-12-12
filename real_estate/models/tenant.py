@@ -26,6 +26,22 @@ class Tenant(models.Model):
             ('commerical', 'Commerical'),
         ], string="Property Type", default="villa")
 
+    lease_ids = fields.One2many("real_estate.lease", "tenant_id", string="Leases")
+    paid_amount = fields.Integer(string="Paid Amount", compute="_compute_paid_amount")
+
+    @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
+    def _compute_paid_amount(self):
+        for record in self:
+            active_leases = record.lease_ids.filtered(
+                lambda l: l.state != 'expired' and l.state != 'cancelled'
+            )
+            record.paid_amount = sum(active_leases.mapped('monthly_rent'))
+
+    @api.onchange('property_type')
+    def _onchange_property_type(self):
+        for record in self:
+            record.notes = "Property type is: " + record.property_type
+
     def get_tenant_name(self):
         for i in self:
             if i.active:
