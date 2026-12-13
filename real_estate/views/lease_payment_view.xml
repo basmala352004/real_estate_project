@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Lease Payment List View (Tree) -->
+    <record id="view_lease_payment_tree" model="ir.ui.view">
+        <field name="name">lease.payment.tree</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <tree string="Lease Payments">
+                <field name="name"/>
+                <field name="lease_id"/>
+                <field name="due_date"/>
+                <field name="amount"/>
+                <field name="payment_date"/>
+                <field name="real_estate_payment_methods_id"/>
+            </tree>
+        </field>
+    </record>
+
+     <!-- Lease Payment Form View -->
+    <record id="view_lease_payment_form" model="ir.ui.view">
+        <field name="name">lease.payment.form</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <form string="Lease Payment">
+                <sheet>
+                    <group string="Payment Details">
+                        <group>
+                            <field name="name"/>
+                            <field name="lease_id"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                        </group>
+                        <group>
+                            <field name="due_date"/>
+                            <field name="payment_date"/>
+                            <field name="real_estate_payment_methods_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Payment Method Action (Links views together) -->
+    <record id="action_lease_payment" model="ir.actions.act_window">
+        <field name="name">Lease Payments</field>
+        <field name="res_model">lease.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first lease payment
+            </p>
+        </field>
+    </record>
+
+</odoo>

@@ -14,7 +14,6 @@
                 <field name="date_joined"/>
                 <field name="date_of_birth"/>
                 <field name="notes"/>
-                <field name="active"/>  
                 <field name="age"/>             
                 <field name="paid_amount"/>             
             </tree>
@@ -30,15 +29,18 @@
                     <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
                 </header>    
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_leases" type="object" class="oe_stat_button" icon="fa-pencil-square-o">
+                            <field name="lease_ids" widget="statinfo"/>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Tenant Name"/>
                         </h1>
                     </div>
                     <group string="Tenant Details">
-                        <group>
-                            <field name="active"/>
-                        </group>
+                       
                         <group>
                             <field name="email"/>
                             <field name="phone"/>
@@ -66,6 +68,16 @@
                     <notebook>
                         <page string="Description">
                             <field name="notes"/>
+                        </page>
+                        <page string="Leases">
+                            <field name="lease_ids">
+                                <tree create="false" delete="false" no_open="true">
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                </tree>
+                            </field>                                
                         </page>
                     </notebook>
                 </sheet>

@@ -67,3 +67,13 @@ class Property(models.Model):
             raise AccessError("Only Property Managers can mark properties as available.")
         for record in self:
             record.write({'available': True})
+
+    def action_view_leases(self):
+        self.ensure_one()
+        return {
+            'name': ('Leases'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'real_estate.lease',
+            'view_mode': 'kanban,tree,form',
+            'domain': [('property_id', '=', self.id)],
+        }

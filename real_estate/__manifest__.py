@@ -18,7 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base','crm','mail'],
+    'depends': ['base', 'crm', 'mail'],
 
     # always loaded
     'data': [
@@ -31,6 +31,9 @@ Long description of module's purpose
         'views/tenant_view.xml',
         'views/lease_views.xml',
         'views/contact_view.xml',
+        'views/lease_payment_view.xml',
+        'views/payment_methods_view.xml',
+        'views/maintenance_view.xml',
         'views/menu.xml',
         'views/crm_lead_views.xml',
     ],
@@ -39,4 +42,3 @@ Long description of module's purpose
         'demo/demo.xml',
     ],
 }
-

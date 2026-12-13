@@ -7,3 +7,8 @@ access_tenant_manager,tenant.manager,model_real_estate_tenant,group_tenant_manag
 
 access_lease_user,lease.user,model_real_estate_lease,group_lease,1,1,1,0
 access_lease_manager,lease.manager,model_real_estate_lease,group_lease_manager,1,1,1,1
+
+access_payment_methods,lease.payment_methods,model_real_estate_payment_methods,,1,1,1,1
+access_lease_payment,lease.lease_payment,model_lease_payment,,1,1,1,1
+access_maintenance_request,lease.maintenance_request,model_maintenance_request,,1,1,1,1
+

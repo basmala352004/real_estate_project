@@ -33,7 +33,7 @@ class Tenant(models.Model):
     def _compute_paid_amount(self):
         for record in self:
             active_leases = record.lease_ids.filtered(
-                lambda l: l.state != 'expired' and l.state != 'cancelled'
+                lambda l: l.state == 'active'
             )
             record.paid_amount = sum(active_leases.mapped('monthly_rent'))
 
@@ -86,3 +86,14 @@ class Tenant(models.Model):
                 raise AccessError("Only Tenant Managers can get tenant names.")
             for record in self:
                 record.write({'available': True})
+
+    def action_view_leases(self):
+        self.ensure_one()
+        return {
+            'name': ('Leases'),
+            'type': 'ir.actions.act_window',
+            'res_model': 'real_estate.lease',
+            'view_mode': 'kanban,tree,form',
+            'domain': [('tenant_id', '=', self.id)],
+        }
+    

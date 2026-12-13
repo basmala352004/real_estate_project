@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Maintenance Request Tree View -->
+    <record id="view_maintenance_request_tree" model="ir.ui.view">
+        <field name="name">maintenance.request.tree</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <tree string="Maintenance Requests">
+                <field name="name"/>
+                <field name="property_id"/>
+                <field name="lease_id"/>
+                <field name="tenant_id"/>
+                <field name="issue_type"/>
+                <field name="urgency"/>
+                <field name="state"/>
+                <field name="assigned_to"/>
+                <field name="scheduled_date"/>
+                <field name="completion_date"/>
+                <field name="actual_cost"/>
+                <field name="total_cost"/>
+                <field name="preferred_date"/>
+                <field name="tenant_phone"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Form View -->
+    <record id="view_maintenance_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Request">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Name"/>
+                        </h1>
+                    </div>
+                    <group string="Maintenance Details">
+                        <group>
+                            <field name="property_id"/>
+                            <field name="lease_id"/>
+                            <field name="tenant_id"/>
+                            <field name="tenant_phone"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Request Details">
+                            <field name="issue_type"/>
+                            <field name="urgency"/>
+                            <field name="state"/>
+                        </group>
+                        <group string="Dates and Assignment">
+                            <field name="assigned_to"/>
+                            <field name="scheduled_date"/>
+                            <field name="completion_date"/>
+                            <field name="preferred_date"/>
+                        </group>
+                        <group string="Costs">
+                            <field name="actual_cost"/>
+                            <field name="total_cost"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Maintenance Request Action -->
+    <record id="action_maintenance_request" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first maintenance request
+            </p>
+        </field>
+    </record>
+</odoo>
