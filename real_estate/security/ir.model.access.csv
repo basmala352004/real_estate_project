@@ -12,3 +12,6 @@ access_payment_methods,lease.payment_methods,model_real_estate_payment_methods,,
 access_lease_payment,lease.lease_payment,model_lease_payment,,1,1,1,1
 access_maintenance_request,lease.maintenance_request,model_maintenance_request,,1,1,1,1
 
+access_maintenance_request_wizard,maintenance_request_wizard,model_maintenance_request_wizard,,1,1,1,1
+access_payment_wizard,payment_wizard,model_payment_wizard,,1,1,1,1
+

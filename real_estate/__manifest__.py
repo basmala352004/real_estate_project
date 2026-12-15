@@ -29,6 +29,8 @@ Long description of module's purpose
         'views/templates.xml',
         'views/property_views.xml',
         'views/tenant_view.xml',
+        'wizards/mainentance_request_wizard_view.xml',
+        'wizards/payment_wizard_view.xml',
         'views/lease_views.xml',
         'views/contact_view.xml',
         'views/lease_payment_view.xml',

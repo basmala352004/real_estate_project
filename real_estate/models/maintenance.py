@@ -7,7 +7,7 @@ class MaintenanceRequest(models.Model):
     _description = 'Property Maintenance Request'
     _inherit = ['mail.thread', 'mail.activity.mixin']
 
-    name = fields.Char()
+    name = fields.Char(readonly=True)
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
     lease_id = fields.Many2one(
         'real_estate.lease', domain="[('state','=','active')]")
@@ -67,3 +67,10 @@ class MaintenanceRequest(models.Model):
                 raise UserError("Scheduled date cannot be today or in the past.")
 
         return super().write(vals)
+
+    @api.model
+    def create(self,vals):
+        if vals.get('name', 'New') == 'New':
+            vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'maintenance.request')
+        return super(MaintenanceRequest, self).create(vals)

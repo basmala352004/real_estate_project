@@ -31,6 +31,8 @@
                     <button name="mark_active" string="Mark as Active" invisible='state == "active"' type="object" class="oe_highlight"/>
                     <button name="mark_at_risk" string="Mark as at Risk" invisible='state == "at_risk"'  type="object" class="oe_highlight" groups="real_estate.group_property_manager"/>
                     <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                    <button name="%(real_estate.action_maintenance_request_wizard)d" string="Maintenance Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
+                    <button name="%(real_estate.action_payment_wizard)d" string="Lease Payment" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
                 </header>
                 <sheet>
                     <div class="oe_title">
@@ -58,11 +60,21 @@
                         <group>
                             <field name="monthly_rent"/>
                             <field name="deposit_paid"/>
+                            <field name="total_payments"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Description">
                             <field name="notes" placeholder="Notes"/>
+                        </page>
+                        <page string="Payments">
+                            <field name="payment_ids">
+                                <tree create="false" delete="false" no_open="true">
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="payment_date"/>
+                                </tree>
+                            </field>                                
                         </page>
                     </notebook>
                 </sheet>

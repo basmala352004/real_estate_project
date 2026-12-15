@@ -16,3 +16,10 @@ class LeasePayment(models.Model):
     payment_date = fields.Date(string='Payment Date', tracking=True)
     real_estate_payment_methods_id = fields.Many2one(
         'payment.method', string='Payment Method',)
+
+    @api.model
+    def create(self,vals):
+        if vals.get('name', 'New') == 'New':
+            vals['name'] = self.env['ir.sequence'].next_by_code(
+                    'lease.payment')
+        return super(LeasePayment, self).create(vals)
