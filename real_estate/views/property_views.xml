@@ -35,6 +35,7 @@
                             <field name="lease_ids" widget="statinfo"/>
                         </button>
                     </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
                         <h1>
                             <field name="name" placeholder="Property Name"/>

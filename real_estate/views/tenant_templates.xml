@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Listing Page Template -->
+    <template id="tenant_listing_page" name="tenant Listings">
+        <t t-call="website.layout">
+            <t t-set="head_title">Available tenants</t>
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5">
+                    <h1 class="text-center mb-4">Available tenants</h1>
+                    <!-- Tenant Grid -->
+                    <div class="row">
+                        <t t-if="not tenants">
+                            <div class="col-12 text-center">
+                                <p class="text-muted">No tenants found matching your criteria.</p>
+                            </div>
+                        </t>
+
+                        <t t-foreach="tenants" t-as="tenant">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 tenant-card">
+
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                                         style="height: 200px;">
+                                        <span class="text-muted">Tenant</span>
+                                    </div>
+
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            <t t-esc="tenant.name"/>
+                                        </h5>
+
+                                        <p class="card-text">
+                                            <strong>City:</strong> <t t-esc="tenant.city"/><br/>
+                                            <strong>Property Type:</strong> <span t-field="tenant.property_type"/><br/>
+                                            <strong>Date Joined:</strong> <t t-esc="tenant.date_joined"/><br/>
+                                        </p>
+                                    </div>
+
+                                    <div class="card-footer">
+                                        <a t-attf-href="/tenant/#{tenant.id}"
+                                           class="btn btn-primary w-100">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Detail Page Template -->
+    <template id="tenant_detail_page" name="tenant Details">
+        <t t-call="website.layout">
+            <t t-set="head_title" t-value="tenant.name"/>
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5">
+
+                    <!-- Back Button -->
+                    <a href="/tenants" class="btn btn-link mb-3">
+                        <i class="fa fa-arrow-left"/> Back to Listings
+                    </a>
+
+                    <div class="row">
+                        <!-- Left Column: Details -->
+                        <div class="col-lg-8">
+
+                            <!-- Tenant Info -->
+                            <h1><t t-esc="tenant.name"/></h1>
+
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h4>Tenant Details</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>Property Type:</strong> <span t-field="tenant.property_type"/></p>
+                                            <p><strong>City:</strong> <t t-esc="tenant.city"/></p>
+                                            <p><strong>Date Joined:</strong> <t t-esc="tenant.date_joined"/></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Notes -->
+                            <t t-if="tenant.notes">
+                                <div class="card mb-4">
+                                    <div class="card-body">
+                                        <h4>Notes</h4>
+                                        <p t-field="tenant.notes"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- Right Column: Contact Form -->
+                        <div class="col-lg-4">
+                            <div class="card sticky-top" style="top: 20px;">
+                                <div class="card-body">
+
+                                    <h5 class="mb-3">Contact Tenant</h5>
+                                    <form id="viewingForm">
+                                        <input type="hidden" name="tenant_id" t-att-value="tenant.id"/>
+
+                                        <div class="mb-3">
+                                            <input type="text" name="name" class="form-control"
+                                                   placeholder="Your Name*" required="required"/>
+                                        </div>
+                                        <div class="mb-3">
+                                            <textarea name="message" class="form-control" rows="3"
+                                                      placeholder="Message"></textarea>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            Submit Request
+                                        </button>
+                                        <button type="button" id="submitByPythonBtn" class="btn btn-success w-100 mt-2">
+                                            Submit Request by Python
+                                        </button>
+                                    </form>
+
+                                    <div id="formMessage" class="mt-3 d-none"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

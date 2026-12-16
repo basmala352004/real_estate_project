@@ -22,6 +22,12 @@ class Property(models.Model):
     ], string="Property Type", default="villa")
     lease_ids = fields.One2many("real_estate.lease", "property_id", string="Leases")
     monthly_revenue = fields.Integer(string="Monthly Revenue", compute="_compute_monthly_revenue")
+    image_1920 = fields.Image(string="Property Image", max_width=1920, max_height=1920)
+    bathrooms = fields.Integer(string='Bathrooms')
+    created_date = fields.Date(string='Created Date', default=fields.Date.today, readonly=True)
+    available_from = fields.Date(string='Available From')
+    deposit_required = fields.Float(string='Security Deposit')
+    
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_monthly_revenue(self):
