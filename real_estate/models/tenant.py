@@ -28,6 +28,7 @@ class Tenant(models.Model):
 
     lease_ids = fields.One2many("real_estate.lease", "tenant_id", string="Leases")
     paid_amount = fields.Integer(string="Paid Amount", compute="_compute_paid_amount")
+    user_id = fields.Many2one('res.users', string='Related User', index=True)
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_paid_amount(self):

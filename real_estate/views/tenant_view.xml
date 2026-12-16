@@ -15,7 +15,8 @@
                 <field name="date_of_birth"/>
                 <field name="notes"/>
                 <field name="age"/>             
-                <field name="paid_amount"/>             
+                <field name="paid_amount"/>           
+                <field name="user_id"/>           
             </tree>
         </field>
     </record>
@@ -42,6 +43,7 @@
                     <group string="Tenant Details">
                        
                         <group>
+                            <field name="user_id"/>
                             <field name="email"/>
                             <field name="phone"/>
                             <field name="mobile"/>
