@@ -158,8 +158,10 @@ class RealEstatePortal(CustomerPortal):
         tenant = request.env['real_estate.tenant'].sudo().search([
             ('user_id', '=', request.env.user.id)
         ], limit=1)
+        user = request.env.user
         lease_count = 0
         payment_count = 0
+        requests_count = 0
         if tenant:
             lease_count = request.env['real_estate.lease'].sudo().search_count([
                 ('tenant_id', '=', tenant.id)
@@ -167,10 +169,16 @@ class RealEstatePortal(CustomerPortal):
             payment_count = request.env['lease.payment'].sudo().search_count([
                 ('lease_id.tenant_id', '=', tenant.id)
             ])
+        if user:
+            requests_count = request.env['maintenance.request'].sudo().search_count([
+            ('assigned_to', '=', user.id)
+            ])
         values.update({
             'lease_count': lease_count,
             'payment_count': payment_count,
+            'request_count': requests_count,
             'tenant': tenant,
+            'user': user,
         })
         return values
 
@@ -209,3 +217,22 @@ class RealEstatePortal(CustomerPortal):
             'payments': payments,
         })
         return request.render('real_estate.portal_my_payments', values)
+    
+    
+    @http.route(['/my/maintenance/requests', '/my/maintenance/requests/page/<int:page>'], type='http', auth='user', website=True)
+    def portal_my_maintenance_request(self, page=1, **kw):
+        values = self._prepare_portal_layout_values()
+        user = values.get('user')
+        if not user:
+            # values.update({
+            #     'payments': request.env['real_estate.payments'].sudo().browse(),
+            # })
+            return request.render('real_estate.portal_my_maintenance_request', values)
+
+        requests = request.env['maintenance.request'].sudo().search([
+            ('assigned_to', '=', user.id)
+        ])
+        values.update({
+            'requests': requests,
+        })
+        return request.render('real_estate.portal_my_maintenance_request', values)

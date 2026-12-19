@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_maintenance_request" name="User Portal - My maintenance requests">
+        <t t-call="portal.portal_layout">
+            <div class="container mt16 o_portal_portlets">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="breadcrumb" aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="/my/home">My Account</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">My maintenance requests</li>
+                            </ol>
+                        </nav>
+                        <h1 class="mb16">My maintenance requests</h1>
+                        <t t-if="user">
+                            <p>
+                                Hello <strong><t t-esc="user.name"/></strong>. Below are the maintenance requests linked to your user account.
+                            </p>
+                        </t>
+                        <t t-else="">
+                            <div class="alert alert-warning" role="alert">
+                                No user record is linked to your user account. maintenance requests contact your property manager to enable portal maintenance requests access.
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <t t-if="requests">
+                    <div class="row">
+                        <t t-foreach="requests" t-as="requests">
+                            <div class="col-md-6 mb16">
+                                <div class="card h-100">
+                                    <div class="card-body">
+
+                                        <p class="text-muted mb-2">
+                                            <strong>requests:</strong> <t t-esc="requests.name"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Property Type:</strong>
+                                            <t t-esc="requests.property_id.property_type or 'N/A'"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Urgency:</strong>
+                                            <t t-esc="requests.urgency"/>
+                                        </p>
+                                        <p class="mb-1">
+                                            <strong>Tenant Name:</strong>
+                                            <t t-esc="requests.tenant_id.name"/>
+                                        </p>
+                                        <t t-if="requests.property_id">
+                                            <p class="mt-4">
+                                                <a t-att-href="'/property/%d/%s' % (requests.property_id.id, requests.property_id.name and requests.property_id.name.replace(' ', '-').lower() or '')" class="btn btn-sm btn-primary">
+                                                    View Property Details
+                                                </a>
+                                            </p>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+                <t t-if="not requests">
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="alert alert-info" role="alert">
+                                No requests were found for your user account.
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_requests_menu" name="Portal My Home: My requests" inherit_id="portal.portal_my_home" priority="30">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t>
+                <t t-call="portal.portal_docs_entry">
+                    <t t-set="icon" t-value="'fa fa-home'"/>
+                    <t t-set="title">My requests</t>
+                    <t t-set="text">View your current requests and related property details.</t>
+                    <t t-set="url" t-value="'/my/maintenance/requests'"/>
+                    <t t-set="config_card" t-value="True"/>
+                    <t t-set="placeholder_count" t-value="'request_count'"/>
+                </t>
+            </t>
+        </div>
+    </template>
+</odoo>
