@@ -20,14 +20,17 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commerical', 'Commerical'),
     ], string="Property Type", default="villa")
-    lease_ids = fields.One2many("real_estate.lease", "property_id", string="Leases")
-    monthly_revenue = fields.Integer(string="Monthly Revenue", compute="_compute_monthly_revenue")
-    image_1920 = fields.Image(string="Property Image", max_width=1920, max_height=1920)
+    lease_ids = fields.One2many(
+        "real_estate.lease", "property_id", string="Leases")
+    monthly_revenue = fields.Integer(
+        string="Monthly Revenue", compute="_compute_monthly_revenue")
+    image_1920 = fields.Image(string="Property Image",
+                              max_width=1920, max_height=1920)
     bathrooms = fields.Integer(string='Bathrooms')
-    created_date = fields.Date(string='Created Date', default=fields.Date.today, readonly=True)
+    created_date = fields.Date(
+        string='Created Date', default=fields.Date.today, readonly=True)
     available_from = fields.Date(string='Available From')
     deposit_required = fields.Float(string='Security Deposit')
-    
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_monthly_revenue(self):
@@ -70,7 +73,8 @@ class Property(models.Model):
     def mark_as_available(self):
         """Mark property as available"""
         if not self.env.user.has_group('real_estate.group_property_manager'):
-            raise AccessError("Only Property Managers can mark properties as available.")
+            raise AccessError(
+                "Only Property Managers can mark properties as available.")
         for record in self:
             record.write({'available': True})
 
@@ -83,3 +87,8 @@ class Property(models.Model):
             'view_mode': 'kanban,tree,form',
             'domain': [('property_id', '=', self.id)],
         }
+
+    def _cron_auto_change_price(self):
+        properties = self.search([])
+        for property in properties:
+            property.write({'price': property.price*1.1})

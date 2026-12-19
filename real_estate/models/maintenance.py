@@ -1,5 +1,6 @@
 from odoo import models, fields, api
 from odoo.exceptions import UserError
+from datetime import timedelta
 
 
 class MaintenanceRequest(models.Model):
@@ -56,17 +57,17 @@ class MaintenanceRequest(models.Model):
     #     if self.scheduled_date <= fields.Date.today():
     #         raise UserError("Scheduled date cannot be today or in the past.")
     
-    @api.model
-    def write(self, vals):
-        for record in self:
-            scheduled_date = vals.get('scheduled_date', record.scheduled_date)
+    # @api.model
+    # def write(self, vals):
+    #     for record in self:
+    #         scheduled_date = vals.get('scheduled_date', record.scheduled_date)
 
-            scheduled_date = fields.Date.to_date(scheduled_date)
+    #         scheduled_date = fields.Date.to_date(scheduled_date)
 
-            if scheduled_date <= fields.Date.today():
-                raise UserError("Scheduled date cannot be today or in the past.")
+    #         if scheduled_date <= fields.Date.today():
+    #             raise UserError("Scheduled date cannot be today or in the past.")
 
-        return super().write(vals)
+    #     return super().write(vals)
 
     @api.model
     def create(self,vals):
@@ -74,3 +75,17 @@ class MaintenanceRequest(models.Model):
             vals['name'] = self.env['ir.sequence'].next_by_code(
                     'maintenance.request')
         return super(MaintenanceRequest, self).create(vals)
+
+    def _cron_auto_complete_task(self):
+        """Scheduled action - expire leases whose end date has passed"""
+        today = fields.Date.today()
+        tomorrow = today + timedelta(days=1)
+        not_completed_tasks = self.search([
+            ('state', '!=','done'),
+        ])
+        for task in not_completed_tasks:
+            if task.scheduled_date:
+                if task.scheduled_date < today:
+                    task.write({'state' : 'done'})
+            else:
+                task.write({'scheduled_date' : tomorrow})

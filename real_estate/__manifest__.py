@@ -18,7 +18,7 @@ Long description of module's purpose
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'crm', 'mail', 'website','portal'],
+    'depends': ['base', 'crm', 'mail', 'website','portal','base_automation'],
 
     # always loaded
     'data': [
@@ -26,6 +26,8 @@ Long description of module's purpose
         'security/ir.model.access.csv',
         'data/data.xml',
         'data/website_menu_data.xml',
+        'data/mail_template_data.xml',
+        'data/lease_automation.xml',
         'views/views.xml',
         'views/templates.xml',
         'views/property_views.xml',
