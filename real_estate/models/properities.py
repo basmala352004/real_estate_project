@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.addons.crm.populate.crm_lead import CrmLead
 from odoo.exceptions import AccessError, AccessError
+from odoo.exceptions import ValidationError
 
 
 class Property(models.Model):
@@ -92,3 +93,34 @@ class Property(models.Model):
         properties = self.search([])
         for property in properties:
             property.write({'price': property.price*1.1})
+
+    # === VALIDATION ===
+    @api.constrains('price')
+    def _price(self):
+        """Ensure monthly rent is not less than 0"""
+        for record in self:
+            if record.price:
+                if record.price < 0:
+                    raise ValidationError("Monthly Rent cant be less than zero")
+    
+    @api.constrains('bedrooms')
+    def _bedrooms(self):
+        """Ensure bedrooms is not less than 5"""
+        for record in self:
+            if record.bedrooms:
+                if record.bedrooms < 5:
+                    raise ValidationError("Bedrooms cant be less than 5")
+    
+    @api.constrains('available_from')
+    def _available_from(self):
+        """Ensure available from date is from tomorrow"""
+        for record in self:
+            if record.available_from:
+                if record.available_from <= fields.Date.today():
+                    raise ValidationError("Properties cant be available before tomorrow")
+
+
+    def make_available(self):
+        self.write({
+            'available': True,
+        })

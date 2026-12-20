@@ -1,6 +1,7 @@
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 from odoo.exceptions import AccessError, AccessError
+from odoo.exceptions import ValidationError
 
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
@@ -29,6 +30,7 @@ class Tenant(models.Model):
     lease_ids = fields.One2many("real_estate.lease", "tenant_id", string="Leases")
     paid_amount = fields.Integer(string="Paid Amount", compute="_compute_paid_amount")
     user_id = fields.Many2one('res.users', string='Related User', index=True)
+    prefered_payment_method_id = fields.Many2one('real_estate_payment_methods',string='Prefered Payment Method')
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_paid_amount(self):
@@ -70,7 +72,10 @@ class Tenant(models.Model):
     def write(self, vals):
         for record in self:
             date_of_birth = vals.get('date_of_birth', record.date_of_birth)
-            vals['age'] = self.calculate_age(date_of_birth)
+            age = self.calculate_age(date_of_birth)
+            if age < 20:
+                raise ValidationError("Age Cant be less than 20")
+            vals['age'] = age
         return super(Tenant, self).write(vals)
 
     def copy(self, default=None):
@@ -97,4 +102,14 @@ class Tenant(models.Model):
             'view_mode': 'kanban,tree,form',
             'domain': [('tenant_id', '=', self.id)],
         }
+
+    _sql_constraints = [
+        ('email_unique', 'UNIQUE(email)', 'Email must be unique! This email is already registered.'),
+    ]
+    @api.constrains('phone','mobile')
+    def _available_from(self):
+        for record in self:
+            if record.phone and record.mobile:
+                if record.phone == record.mobile:
+                    raise ValidationError("Phone number and mobile number cant be the same")
     

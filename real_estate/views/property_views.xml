@@ -15,6 +15,7 @@
                 <field name="square_feet"/>                
                 <field name="agent_id"/>                
                 <field name="monthly_revenue"/>
+                <field name="available_from"/>
             </tree>
         </field>
     </record>
@@ -53,6 +54,9 @@
                         <group>
                             <field name="bedrooms"/>
                             <field name="property_type"/>
+                        </group>
+                        <group>
+                            <field name="available_from"/>
                         </group>
                         <group>
                             <field name="agent_id"/>
@@ -151,4 +155,13 @@
             </p>
         </field>
     </record>
+    <record id="action_make_all_available"  model="ir.actions.server">
+        <field name="name">Make All Available</field>
+        <field name="model_id" ref="model_real_estate_property"/>
+        <field name="binding_model_id" ref="model_real_estate_property"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code"> records.mark_as_available() </field>
+     </record>
+
 </odoo>

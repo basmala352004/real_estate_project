@@ -1,5 +1,5 @@
 from odoo import models, fields, api
-
+from odoo.exceptions import ValidationError
 
 class LeasePayment(models.Model):
     _name = 'lease.payment'
@@ -15,7 +15,7 @@ class LeasePayment(models.Model):
     amount = fields.Float(string='Amount Due', required=True, tracking=True)
     payment_date = fields.Date(string='Payment Date', tracking=True)
     real_estate_payment_methods_id = fields.Many2one(
-        'payment.method', string='Payment Method',)
+        'real_estate_payment_methods', string='Payment Method',)
 
     @api.model
     def create(self,vals):
@@ -23,3 +23,10 @@ class LeasePayment(models.Model):
             vals['name'] = self.env['ir.sequence'].next_by_code(
                     'lease.payment')
         return super(LeasePayment, self).create(vals)
+
+    @api.constrains('real_estate_payment_methods_id','lease_id')
+    def _check_payment_method(self):
+        for record in self:
+            if record.real_estate_payment_methods_id:
+                if record.real_estate_payment_methods_id.id != record.lease_id.tenant_id.prefered_payment_method_id.id:
+                    raise ValidationError("This is not the prefered method for this tenant")
