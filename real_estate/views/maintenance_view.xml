@@ -102,4 +102,14 @@
         <field name="doall" eval="False"/>
         <field name="active" eval="True"/>
     </record>
+    <record id="ir_cron_auto_send_requests" model="ir.cron">
+        <field name="name">Maintenance: Send Upcoming Requests</field>
+        <field name="model_id" ref="model_maintenance_request"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_send_requests()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="active" eval="True"/>
+    </record>
 </odoo>

@@ -22,4 +22,71 @@
             </field>
             <field name="auto_delete" eval="False"/>
     </record>
+
+    <record id="email_template_tasks_upcoming" model="mail.template">
+        <field name="name">Maintenance Requests: Upcoming requests</field>
+        <field name="model_id" ref="real_estate.model_maintenance_request"/>
+        <field name="subject">
+            Upcoming Maintenance Requests for {{ object.assigned_to.name }}
+        </field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="email_to">{{ object.assigned_to.email }}</field>
+        <field name="body_html" type="html">
+            <div style="margin: 0px; padding: 0px;">
+                <p style="font-size: 13px;">
+                    Dear <t t-out="object.assigned_to.name"/>,
+                    <br/><br/>
+                    Here are your maintenance requests scheduled for tomorrow:
+                    <br/><br/>
+                </p>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #34495e; color: white;">
+                            <th style="padding: 10px; border: 1px solid #ddd;">
+                                Tenant Name
+                            </th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">
+                                Tenant Phone
+                            </th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">
+                                Date
+                            </th>
+                            <th style="padding: 10px; border: 1px solid #ddd;">
+                                Urgency
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="object.env['maintenance.request'].search([
+                            ('assigned_to', '=', object.assigned_to.id),
+                            ('scheduled_date', '=', object.scheduled_date)
+                        ])" t-as="task">
+                            <tr>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    <t t-out="task.tenant_id.name"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    <t t-out="task.tenant_phone"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    <t t-out="task.scheduled_date"/>
+                                </td>
+                                <td style="padding: 10px; border: 1px solid #ddd;">
+                                    <t t-out="task.urgency"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+                <br/>
+                <p>
+                    Please make sure to attend to these maintenance requests.
+                    <br/><br/>
+                    Best regards,<br/>
+                    <t t-out="object.property_id.agent_id.name or 'Real Estate Management'"/>
+                </p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="False"/>
+    </record>
 </odoo>

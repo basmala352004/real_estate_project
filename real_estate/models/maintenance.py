@@ -89,3 +89,30 @@ class MaintenanceRequest(models.Model):
                     task.write({'state' : 'done'})
             else:
                 task.write({'scheduled_date' : tomorrow})
+        
+    def _cron_auto_send_requests(self):
+        tomorrow = fields.Date.today() + timedelta(days=1)
+        user_maintenance_tasks = self.search([
+            ('scheduled_date', '=', tomorrow),
+            ('assigned_to', '!=', False),
+        ])
+        template = self.env.ref(
+            'real_estate.email_template_tasks_upcoming',
+            raise_if_not_found=False
+        )
+        if not template:
+            return
+        assigned_users = user_maintenance_tasks.mapped('assigned_to')
+        for user in assigned_users:
+            if not user.email:
+                continue
+            user_tasks = self.search([
+                ('assigned_to', '=', user.id),
+                ('scheduled_date', '=', tomorrow),
+            ])
+            if user_tasks:
+                template.send_mail(user_tasks[0].id, force_send=True)
+                for task in user_tasks:
+                    task.message_post(
+                        body=f"Email sent to {user.name}"
+                    )
