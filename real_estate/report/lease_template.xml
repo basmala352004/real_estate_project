@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_lease_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Lease Summary: <span t-field="o.name"/></h2>
+                        
+                        <!-- Lease Details -->
+                            <div class="col-6">
+                                <strong>Property Name:</strong>
+                                <span t-field="o.property_id.name"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Tenant Name:</strong>
+                                <span t-field="o.tenant_id.name"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Start Date:</strong>
+                                <span t-field="o.start_date"/><br/>
+                            </div>
+                            <div class="col-6">
+                                <strong>End Date:</strong>
+                                <span t-field="o.end_date"/><br/>
+                            </div>
+                        <br/><br/><h4>Pricing Information</h4>
+                            <div class="col-6">
+                                <strong>Total Maintenance Costs:</strong>
+                                <span t-field="o.total_maintenance_amount"/><br/>
+                                <strong>Total Payment Costs:</strong>
+                                <span t-field="o.total_payments"/><br/>
+                            </div>
+                            <br/><br/>
+                        <!-- Payments Info -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4>All Payments</h4>
+                                <t t-set="payments" t-value="o.payment_ids"/>
+                                <t t-if="payments">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Payment</th>
+                                                <th>Due Date</th>
+                                                <th>Amount</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="payments" t-as="payment">
+                                                <tr>
+                                                    <td>
+                                                        <span t-field="payment.name"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="payment.due_date"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="payment.amount"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted">No payments found.</p>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Maintenance Info -->
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <h4>All Maintenance Requests</h4>
+                                <t t-set="requests" t-value="o.request_ids"/>
+                                <t t-if="requests">
+                                    <table class="table table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Issue Type</th>
+                                                <th>Urgency</th>
+                                                <th>Cost</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="requests" t-as="request">
+                                                <tr>
+                                                    <td>
+                                                        <span t-field="request.issue_type"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="request.urgency"/>
+                                                    </td>
+                                                    <td>
+                                                        <span t-field="request.total_cost"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </t>
+                                <t t-else="">
+                                    <p class="text-muted">No maintenance requests found.</p>
+                                </t>
+                            </div>
+                        </div>
+                        <!-- Footer Note -->
+                        <div class="row mt-5">
+                            <div class="col-12">
+                                <p class="text-muted">
+                                    <small>
+                                        Generated on <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')"/>
+                                    </small>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

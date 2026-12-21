@@ -28,6 +28,10 @@ Long description of module's purpose
         'data/website_menu_data.xml',
         'data/mail_template_data.xml',
         'data/lease_automation.xml',
+        'report/report_action.xml',
+        'report/property_template.xml',
+        'report/tenant_template.xml',
+        'report/lease_template.xml',
         'views/views.xml',
         'views/templates.xml',
         'views/property_views.xml',
@@ -53,4 +57,7 @@ Long description of module's purpose
     'demo': [
         'demo/demo.xml',
     ],
+    'external_dependencies': {
+        'python': ['xlsxwriter'],  # or 'openpyxl'
+    }, 
 }

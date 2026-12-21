@@ -31,6 +31,7 @@ class Tenant(models.Model):
     paid_amount = fields.Integer(string="Paid Amount", compute="_compute_paid_amount")
     user_id = fields.Many2one('res.users', string='Related User', index=True)
     prefered_payment_method_id = fields.Many2one('real_estate_payment_methods',string='Prefered Payment Method')
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_paid_amount(self):
@@ -112,4 +113,8 @@ class Tenant(models.Model):
             if record.phone and record.mobile:
                 if record.phone == record.mobile:
                     raise ValidationError("Phone number and mobile number cant be the same")
+
+    def action_print_tenant_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_tenant_summary').report_action(self)
     

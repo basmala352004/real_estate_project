@@ -46,7 +46,15 @@ class Lease(models.Model):
     is_active = fields.Boolean(string='Currently Active', compute='_compute_is_active')
 
     total_payments = fields.Integer(string="Total Payments", compute="_compute_total_payments")
+    total_maintenance_amount = fields.Integer(string="Total Maintenance Amount", compute="_compute_maintenance_amount")
+    request_ids = fields.One2many("maintenance.request", "lease_id", string="Maintenance")
     payment_ids = fields.One2many("lease.payment", "lease_id", string="Payments")
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
+
+    @api.depends('request_ids.total_cost')
+    def _compute_maintenance_amount(self):
+        for record in self:
+            record.total_maintenance_amount = sum(record.request_ids.mapped('total_cost'))
 
     @api.depends('payment_ids.amount')
     def _compute_total_payments(self):
@@ -153,4 +161,8 @@ class Lease(models.Model):
             if record.start_date and record.end_date:
                 if record.end_date <= record.start_date:
                     raise ValidationError("End date must be after start date")
+
+    def action_print_lease_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_lease_summary').report_action(self)
 
