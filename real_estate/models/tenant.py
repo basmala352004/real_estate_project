@@ -53,31 +53,31 @@ class Tenant(models.Model):
             else:
                 i.write({'notes': 'My name is ' + i.name + ' and i am not active :('})
 
-    def calculate_age(self, date_of_birth):
-        date_of_birth = fields.Date.to_date(date_of_birth)
-        today = fields.Date.today()
-        age = today.year - date_of_birth.year
-        if (today.month, today.day) < (date_of_birth.month, date_of_birth.day):
-            age -= 1
-        return age
+    # def calculate_age(self, date_of_birth):
+    #     date_of_birth = fields.Date.to_date(date_of_birth)
+    #     today = fields.Date.today()
+    #     age = today.year - date_of_birth.year
+    #     if (today.month, today.day) < (date_of_birth.month, date_of_birth.day):
+    #         age -= 1
+    #     return age
 
 
-    @api.model
-    def create(self, vals):
-        vals['age'] = self.calculate_age(vals.get('date_of_birth'))
-        if not vals.get('email'):
-            raise UserError("Email is required")
-        return super(Tenant, self).create(vals)
+    # @api.model
+    # def create(self, vals):
+    #     vals['age'] = self.calculate_age(vals.get('date_of_birth'))
+    #     if not vals.get('email'):
+    #         raise UserError("Email is required")
+    #     return super(Tenant, self).create(vals)
 
-    @api.model
-    def write(self, vals):
-        for record in self:
-            date_of_birth = vals.get('date_of_birth', record.date_of_birth)
-            age = self.calculate_age(date_of_birth)
-            if age < 20:
-                raise ValidationError("Age Cant be less than 20")
-            vals['age'] = age
-        return super(Tenant, self).write(vals)
+    # @api.model
+    # def write(self, vals):
+    #     for record in self:
+    #         date_of_birth = vals.get('date_of_birth', record.date_of_birth)
+    #         age = self.calculate_age(date_of_birth)
+    #         if age < 20:
+    #             raise ValidationError("Age Cant be less than 20")
+    #         vals['age'] = age
+    #     return super(Tenant, self).write(vals)
 
     def copy(self, default=None):
         if self.property_type == 'villa':
