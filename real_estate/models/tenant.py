@@ -32,6 +32,8 @@ class Tenant(models.Model):
     user_id = fields.Many2one('res.users', string='Related User', index=True)
     prefered_payment_method_id = fields.Many2one('real_estate_payment_methods',string='Prefered Payment Method')
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
+    external_id = fields.Text(required=False)
+    from_api = fields.Boolean(readonly=True)
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_paid_amount(self):

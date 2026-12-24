@@ -18,6 +18,7 @@
                 <field name="paid_amount"/>           
                 <field name="user_id"/>           
                 <field name="prefered_payment_method_id"/>           
+                <field name="from_api"/>           
             </tree>
         </field>
     </record>
@@ -66,6 +67,9 @@
                             <field name="date_joined"/>
                         </group>
                         <group>
+                            <field name="from_api"/>
+                        </group>
+                        <group>
                             <field name="date_of_birth"/>
                             <field name="age" readonly="1"/>
                         </group>
@@ -111,6 +115,7 @@
                 <group expand="0" string="Group By">
                     <filter string="City" name="group_by_city" context="{'group_by':'city'}"/>
                     <filter string="Active" name="group_by_active" context="{'group_by':'active'}"/>
+                    <filter string="From API" name="from_api" domain="[('from_api', '=', True)]"/>
                 </group>
             </search>
         </field>

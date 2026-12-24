@@ -33,6 +33,8 @@ class Property(models.Model):
     available_from = fields.Date(string='Available From')
     deposit_required = fields.Float(string='Security Deposit')
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
+    external_id = fields.Text(required=False)
+    from_api = fields.Boolean(readonly=True)
 
     @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
     def _compute_monthly_revenue(self):
@@ -74,9 +76,9 @@ class Property(models.Model):
 
     def mark_as_available(self):
         """Mark property as available"""
-        if not self.env.user.has_group('real_estate.group_property_manager'):
-            raise AccessError(
-                "Only Property Managers can mark properties as available.")
+        # if not self.env.user.has_group('real_estate.group_property_manager'):
+        #     raise AccessError(
+        #         "Only Property Managers can mark properties as available.")
         for record in self:
             record.write({'available': True})
 
